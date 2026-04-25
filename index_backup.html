@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional Brick Estimation â€“ Calculate number of bricks, cement (kg/bags) and sand (CUM/CFT) for any masonry wall." />
+  <title>Brick Estimation | MHP Builders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- â”€â”€ HEADER â”€â”€ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="logo.jpg" alt="MHP Builders Logo" id="mainLogo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MHP BUILDERS</span>
+          <span class="brand-sub">Brick Estimation</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-badge">v2.0 Pro</div>
+        <button class="btn-logout" id="logoutBtn" onclick="logout()" style="display:none;">
+          <span class="btn-icon">ðŸšª</span> Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- â”€â”€ LOGIN OVERLAY â”€â”€ -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-logo-box">
+        <img src="logo.jpg" alt="MHP Builders Logo" />
+      </div>
+      <h1 class="login-title">Welcome Back</h1>
+      <p class="login-sub">Sign in to access your calculations</p>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="login-group">
+          <label>Email</label>
+          <div class="login-input-wrap">
+            <span class="login-icon">ðŸ“§</span>
+            <input type="email" id="loginEmail" placeholder="you@company.com" required />
+          </div>
+        </div>
+
+        <div class="login-group">
+          <label>Password</label>
+          <div class="login-input-wrap">
+            <span class="login-icon">ðŸ”’</span>
+            <input type="password" id="loginPassword" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required />
+            <button type="button" class="password-toggle" onclick="togglePassword()">ðŸ‘ï¸</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login">
+          Sign In <span class="arrow">â†’</span>
+        </button>
+      </form>
+
+      <p class="login-footer-text">Don't have an account? <span class="signup-link">Sign Up</span></p>
+      
+      <div class="login-brand-footer">
+        MHP BUILDERS â€¢  <div id="appContent" style="display:none;">
+    <!-- â”€â”€ HERO BANNER â”€â”€ -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Masonry Material Estimator</h1>
+        <p class="hero-sub">Enter wall dimensions &amp; mortar ratio â€” get instant quantities for bricks, cement &amp; sand.</p>
+      </div>
+      <div class="hero-glow"></div>
+    </section>
+
+    <!-- â”€â”€ MAIN LAYOUT â”€â”€ -->
+    <main class="container">
+
+      <!-- INPUT CARD -->
+      <section class="card input-card" id="input-section">
+        <div class="card-header">
+          <span class="card-icon">âš™ï¸</span>
+          <h2>Project Inputs</h2>
+        </div>
+
+        <!-- Row 1: Block Type (full width) -->
+        <div class="form-group" style="margin-bottom:20px;">
+          <label for="blockType">Block / Brick Type</label>
+          <select id="blockType">
+            <option value="red_brick">Standard Red Brick (190Ã—90Ã—90 mm)</option>
+            <option value="modular_brick">Modular Red Brick (200Ã—100Ã—100 mm)</option>
+            <option value="fly_ash">Fly Ash Brick (230Ã—110Ã—75 mm)</option>
+            <option value="aac_4">AAC Block â€“ 4â€³ (600Ã—100Ã—200 mm)</option>
+            <option value="aac_6">AAC Block â€“ 6â€³ (600Ã—150Ã—200 mm)</option>
+            <option value="aac_8">AAC Block â€“ 8â€³ (600Ã—200Ã—200 mm)</option>
+            <option value="solid_4">Concrete Solid Block â€“ 4â€³ (400Ã—100Ã—200 mm)</option>
+            <option value="solid_6">Concrete Solid Block â€“ 6â€³ (400Ã—150Ã—200 mm)</option>
+            <option value="hollow_4">Concrete Hollow Block â€“ 4â€³ (400Ã—100Ã—200 mm)</option>
+            <option value="hollow_6">Concrete Hollow Block â€“ 6â€³ (400Ã—150Ã—200 mm)</option>
+          </select>
+          <div class="block-info-bar" id="blockInfoBar">
+            <span id="blockInfoText">Standard Red Brick â€” Mortar Joint: 10 mm | Wastage: 5%</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Wall Dimensions -->
+        <div class="form-group" style="margin-bottom:20px;">
+          <label for="wallLength">Wall Length (ft)</label>
+          <div class="input-wrap">
+            <input type="number" id="wallLength" placeholder="e.g. 20" min="0.1" step="0.01" />
+            <span class="unit-tag">ft</span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+          <label for="wallHeight">Wall Height (ft)</label>
+          <div class="input-wrap">
+            <input type="number" id="wallHeight" placeholder="e.g. 10" min="0.1" step="0.01" />
+            <span class="unit-tag">ft</span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+          <label for="wallThickness">Wall Breadth / Thickness (ft)</label>
+          <div class="input-wrap">
+            <input type="number" id="wallThickness" placeholder="e.g. 0.75" min="0.1" step="0.01" />
+            <span class="unit-tag">ft</span>
+          </div>
+        </div>
+
+        <!-- Row 3: Mortar Ratio -->
+        <div class="form-group" style="margin-bottom:20px;">
+          <label for="mortarRatio">Cement : Sand Ratio</label>
+          <select id="mortarRatio">
+            <option value="4">1 : 4 (Rich Mix)</option>
+            <option value="5">1 : 5 (Standard)</option>
+            <option value="6" selected>1 : 6 (Normal)</option>
+            <option value="7">1 : 7 (Economy)</option>
+            <option value="8">1 : 8 (Lean Mix)</option>
+          </select>
+        </div>
+
+        <!-- Row 4: Wastage -->
+        <div class="form-group" style="margin-bottom:20px;">
+          <label for="wastage">Wastage / Breakage (%)</label>
+          <div class="input-wrap">
+            <input type="number" id="wastage" value="5" min="0" max="20" step="1" />
+            <span class="unit-tag">%</span>
+          </div>
+        </div>
+
+        <!-- â”€â”€ DOOR & WINDOW TOGGLE â”€â”€ -->
+        <div class="openings-toggle-group">
+          <label class="toggle-label">Are there Doors / Windows in this wall?</label>
+          <div class="toggle-row">
+            <button type="button" class="toggle-btn active" id="openingNo"  onclick="setOpenings(false)">âœ• &nbsp;No</button>
+            <button type="button" class="toggle-btn"        id="openingYes" onclick="setOpenings(true)">âœ” &nbsp;Yes</button>
+          </div>
+        </div>
+
+        <!-- â”€â”€ OPENINGS PANEL (shown when Yes) â”€â”€ -->
+        <div class="openings-panel" id="openingsPanel">
+          <div class="openings-header">
+            <span class="openings-title">ðŸšª Doors &amp; ðŸªŸ Windows</span>
+            <span class="openings-hint">Width Ã— Height in <strong>feet (ft)</strong></span>
+          </div>
+          <div class="openings-list" id="openingsList"></div>
+          <button type="button" class="btn-add-opening" onclick="addOpening()">
+            + Add Another Opening
+          </button>
+        </div>
+
+        <!-- â”€â”€ BUTTONS â”€â”€ -->
+        <div class="btn-row">
+          <button class="btn btn-primary" id="calcBtn" onclick="calculate()">
+            <span class="btn-icon">ðŸ§®</span> Calculate Now
+          </button>
+          <button class="btn btn-secondary" onclick="resetAll()">
+            <span class="btn-icon">â†º</span> Reset
+          </button>
+        </div>
+
+      </section><!-- /.input-card -->
+
+      <!-- RESULTS SECTION -->
+      <section class="results-section" id="resultsSection" style="display:none;">
+
+        <!-- Wall Summary -->
+        <div class="card summary-card">
+          <div class="card-header">
+            <span class="card-icon">ðŸ“</span>
+            <h2>Wall Summary</h2>
+          </div>
+          <div class="summary-grid" id="wallSummary"></div>
+        </div>
+
+        <!-- Result Cards Row -->
+        <div class="results-grid">
+
+          <!-- Bricks -->
+          <div class="result-card bricks-card">
+            <div class="result-icon">ðŸ§±</div>
+            <div class="result-label">Number of Bricks / Blocks</div>
+            <div class="result-value" id="bricksCount">â€”</div>
+            <div class="result-sub" id="bricksSub"></div>
+          </div>
+
+          <!-- Cement -->
+          <div class="result-card cement-card">
+            <div class="result-icon">ðŸº</div>
+            <div class="result-label">Cement Required</div>
+            <div class="result-value" id="cementKg">â€”</div>
+            <div class="result-sub" id="cementBags"></div>
+          </div>
+
+          <!-- Sand -->
+          <div class="result-card sand-card">
+            <div class="result-icon">â›±ï¸</div>
+            <div class="result-label">Sand Required</div>
+            <div class="result-value" id="sandCum">â€”</div>
+            <div class="result-sub" id="sandMore"></div>
+          </div>
+
+        </div><!-- /.results-grid -->
+
+        <!-- Detailed Breakdown Table -->
+        <div class="card breakdown-card">
+          <div class="card-header">
+            <span class="card-icon">ðŸ“Š</span>
+            <h2>Detailed Quantity Breakdown</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="breakdown-table" id="breakdownTable">
+              <thead>
+                <tr>
+                  <th>Material</th>
+                  <th>Value</th>
+                  <th>Unit</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-row action-btns">
+          <button class="btn btn-outline" onclick="window.print()">ðŸ–¨ï¸ Print Report</button>
+          <button class="btn btn-secondary" onclick="resetAll()">â†º New Calculation</button>
+        </div>
+
+      </section><!-- /#resultsSection -->
+
+    </main>
+
+    <!-- â”€â”€ FOOTER â”€â”€ -->
+    <footer class="site-footer">
+      <p>Â© 2026 MHP Builders &nbsp;|&nbsp; Professional Construction Estimator &nbsp;|&nbsp; All dimensions in <strong>feet (ft)</strong></p>
+    </footer>
+  </div><!-- /#appContent -->”€â”€ FOOTER â”€â”€ -->
+  <footer class="site-footer">
+    <p>Â© 2026 MHP Builders &nbsp;|&nbsp; Professional Construction Estimator &nbsp;|&nbsp; All dimensions in <strong>feet (ft)</strong></p>
+  <script src="calculator.js"></script>
+</body>
+</html>
+
